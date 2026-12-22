@@ -1,7 +1,6 @@
 
 const express = require('express');
 const mongoose = require('mongoose');
-const nodemailer = require('nodemailer');
 const Message = require('../models/Message');
 
 const router = express.Router();
@@ -9,7 +8,7 @@ const router = express.Router();
 // Email validation
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// HTML special characters safe करणे
+// Make HTML content safe
 function escapeHtml(text) {
   return text
     .replace(/&/g, '&amp;')
@@ -19,48 +18,70 @@ function escapeHtml(text) {
     .replace(/'/g, '&#39;');
 }
 
-// Email notification function
+// Send email notification using Resend API
 async function sendEmailNotification(name, email, subject, message) {
 
-  const emailUser = process.env.EMAIL_USER;
-  const emailPass = process.env.EMAIL_PASS;
-  const receiverEmail = process.env.RECEIVER_EMAIL || emailUser;
+  const apiKey = process.env.RESEND_API_KEY;
+  const receiverEmail = process.env.RECEIVER_EMAIL;
 
-  // Email settings नसतील तर email पाठवायचा नाही
-  if (!emailUser || !emailPass) {
-    console.log('Email credentials are missing.');
+  // Skip email if settings are missing
+  if (!apiKey || !receiverEmail) {
+    console.log('Resend email settings are missing.');
     return false;
   }
 
-  const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: emailUser,
-      pass: emailPass
-    }
+  const response = await fetch('https://api.resend.com/emails', {
+
+    method: 'POST',
+
+    headers: {
+      'Authorization': `Bearer ${apiKey}`,
+      'Content-Type': 'application/json'
+    },
+
+    body: JSON.stringify({
+
+      from: 'Aditya Portfolio <onboarding@resend.dev>',
+
+      to: [receiverEmail],
+
+      reply_to: email,
+
+      subject: `New Portfolio Message: ${subject}`,
+
+      text:
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Subject: ${subject}\n` +
+        `Message: ${message}`,
+
+      html: `
+                <div style="font-family:Arial,sans-serif;line-height:1.6;">
+                    <h2>New Portfolio Message</h2>
+
+                    <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+
+                    <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+
+                    <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
+
+                    <hr />
+
+                    <p><strong>Message:</strong></p>
+
+                    <p>${escapeHtml(message)}</p>
+                </div>
+            `
+    })
   });
 
-  await transporter.sendMail({
-    from: emailUser,
-    to: receiverEmail,
-    replyTo: email,
-    subject: `New Portfolio Message: ${subject}`,
+  const result = await response.json().catch(() => ({}));
 
-    text:
-      `Name: ${name}\n` +
-      `Email: ${email}\n` +
-      `Subject: ${subject}\n` +
-      `Message: ${message}`,
+  if (!response.ok) {
+    throw new Error(result.message || 'Resend email failed.');
+  }
 
-    html: `
-            <h2>New Portfolio Message</h2>
-            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-            <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
-            <p><strong>Message:</strong></p>
-            <p>${escapeHtml(message)}</p>
-        `
-  });
+  console.log('Email notification sent successfully.');
 
   return true;
 }
@@ -86,37 +107,45 @@ router.post('/contact', async (req, res) => {
 
     // 1. Check empty fields
     if (!name || !email || !subject || !message) {
+
       return res.status(400).json({
         success: false,
         error: 'Please fill all fields.'
       });
+
     }
 
 
-    // 2. Check email
+    // 2. Validate email
     if (!EMAIL_PATTERN.test(email)) {
+
       return res.status(400).json({
         success: false,
         error: 'Enter a valid email.'
       });
+
     }
 
 
-    // 3. Check message length
+    // 3. Validate message length
     if (message.length < 10) {
+
       return res.status(400).json({
         success: false,
         error: 'Message must contain at least 10 characters.'
       });
+
     }
 
 
-    // 4. Check MongoDB connection
+    // 4. Check database connection
     if (mongoose.connection.readyState !== 1) {
+
       return res.status(503).json({
         success: false,
         error: 'Database is not connected.'
       });
+
     }
 
 
@@ -133,27 +162,37 @@ router.post('/contact', async (req, res) => {
     let emailSent = false;
 
     try {
+
       emailSent = await sendEmailNotification(
         name,
         email,
         subject,
         message
       );
+
     } catch (emailError) {
+
       console.log('Email error:', emailError.message);
+
     }
 
 
-    // 7. Send success response
+    // 7. Send response
     return res.status(201).json({
+
       success: true,
+
       message: 'Your message has been received.',
+
       emailSent: emailSent,
+
       data: {
         id: savedMessage._id,
         createdAt: savedMessage.createdAt
       }
+
     });
+
 
   } catch (error) {
 
@@ -163,6 +202,7 @@ router.post('/contact', async (req, res) => {
       success: false,
       error: 'Something went wrong. Please try again.'
     });
+
   }
 
 });
