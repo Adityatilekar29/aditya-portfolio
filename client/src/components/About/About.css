@@ -1,0 +1,133 @@
+.about {
+  background-color: var(--bg);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  gap: clamp(40px, 8vw, 110px);
+  margin-top: 76px;
+}
+
+.about-visual {
+  position: relative;
+  min-height: 430px;
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.about-orbit {
+  position: absolute;
+  top: 50%;
+  left: 36%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 140, 89, 0.25);
+  box-shadow: 0 0 0 38px rgba(164, 134, 98, 0.06),
+    0 0 0 76px rgba(164, 134, 98, 0.03);
+  pointer-events: none;
+}
+
+.about-word {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(68px, 8.2vw, 132px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  display: block;
+}
+
+.about-word-muted {
+  padding-left: 14%;
+  color: #8f877d;
+}
+
+.about-word-muted em {
+  color: var(--accent-soft);
+}
+
+.about-word-shift {
+  padding-left: 24%;
+}
+
+.about-visual-caption {
+  position: relative;
+  z-index: 1;
+  margin-top: 48px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.about-copy h2 {
+  font-size: clamp(36px, 3.8vw, 62px);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+}
+
+.about-copy h2 em {
+  color: var(--accent-soft);
+}
+
+.about-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.82;
+  margin-top: 18px;
+  max-width: 520px;
+}
+
+.about-copy p.about-lead {
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.7;
+  margin-top: 28px;
+}
+
+.about-cta {
+  margin-top: 32px;
+}
+
+.about-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: var(--muted-dim);
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    margin-top: 44px;
+    gap: 36px;
+  }
+
+  .about-visual {
+    min-height: 290px;
+    padding: 16px 0;
+  }
+
+  .about-orbit {
+    width: 210px;
+    height: 210px;
+    box-shadow: 0 0 0 26px rgba(164, 134, 98, 0.06),
+      0 0 0 52px rgba(164, 134, 98, 0.03);
+  }
+
+  .about-visual-caption {
+    margin-top: 28px;
+  }
+}

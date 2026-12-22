@@ -1,0 +1,123 @@
+.process-section {
+  background: radial-gradient(
+      circle at 8% 55%,
+      rgba(255, 140, 89, 0.06),
+      transparent 44%
+    ),
+    var(--bg-elevated);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(40px, 8vw, 110px);
+  align-items: start;
+  margin-top: 72px;
+}
+
+.process-intro h2 {
+  font-size: clamp(38px, 4.2vw, 66px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.process-intro h2 em {
+  color: var(--accent-soft);
+}
+
+.process-intro p {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 400px;
+}
+
+.process-steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.process-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.process-step:first-child {
+  padding-top: 0;
+}
+
+.process-step:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Connecting vertical hairline between circles */
+.process-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 66px;
+  bottom: -26px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 140, 89, 0.45),
+    rgba(241, 238, 232, 0.12)
+  );
+}
+
+.process-step:first-child:not(:last-child)::after {
+  top: 40px;
+}
+
+.process-step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 140, 89, 0.45);
+  background-color: #0e0c0a;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.process-step:hover .process-step-circle {
+  background-color: var(--accent);
+  color: #0b0a09;
+  box-shadow: 0 0 22px rgba(255, 140, 89, 0.4);
+}
+
+.process-step-body h3 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.process-step-body p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.72;
+  max-width: 460px;
+}
+
+@media (max-width: 900px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+    margin-top: 44px;
+    gap: 40px;
+  }
+}
