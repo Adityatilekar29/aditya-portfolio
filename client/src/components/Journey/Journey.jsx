@@ -9,10 +9,10 @@ import './Journey.css';
 */
 const milestones = [
   {
-    label: 'EDUCATION · EDITABLE',
-    title: 'Academic Background',
+    label: 'EDUCATION',
+    title: 'Bachelor of Computer Applications (BCA)',
     description:
-      'Add your degree, college or university name, and study duration here.',
+      'Currently pursuing BCA at Bharati Vidyapeeth, Pune, building a foundation in computer applications, programming, and software development.',
   },
   {
     label: 'LEARNING · EDITABLE',
@@ -27,10 +27,10 @@ const milestones = [
       'Built and published full-stack and frontend projects on GitHub including PropNest, Cravekart, EduLearn, and Media Search App.',
   },
   {
-    label: 'MILESTONES · EDITABLE',
-    title: 'Ongoing Growth & Next Steps',
+    label: 'LEARNING & DEVELOPMENT',
+    title: 'Building Skills Through Projects',
     description:
-      'Add your key certifications, workshops, or future development milestones here as you complete them.',
+      'Continuously improving my development skills through hands-on projects, learning MERN stack technologies, exploring new tools, and building practical web applications.',
   },
 ];
 
